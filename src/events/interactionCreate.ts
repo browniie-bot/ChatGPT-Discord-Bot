@@ -5,7 +5,7 @@ export default async (client: Client, int: Interaction) => {
 
     if (int.isButton()) { }
     else {
-        if (!int.isCommand() || !int.inGuild() || int.member.user.bot) return;
+        if (!int.isChatInputCommand() || !int.inGuild() || int.member.user.bot) return;
 
         const cmd = client.commands.get(int.commandName);
         if (cmd) {
