@@ -1,7 +1,7 @@
 import * as dotenv from 'dotenv';
 import chatGPT from '../openai/chatGPT';
 
-import { Client, Message, CommandInteraction } from "discord.js";
+import { Client, Message, ChatInputCommandInteraction } from "discord.js";
 
 dotenv.config();
 
@@ -104,7 +104,7 @@ export const execute = async (client: Client, message: Message, args: string[]) 
     }
 }
 
-export const slashExecute = async (client: Client, interaction: CommandInteraction) => {
+export const slashExecute = async (client: Client, interaction: ChatInputCommandInteraction) => {
     let requestMessage = String(interaction.options.get("message", true).value);
 
     if (requestMessage.length > BOT_MAX_TEXT_LENGTH)
